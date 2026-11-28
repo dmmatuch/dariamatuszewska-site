@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daria Matuszewska</title>
+<meta name="description" content="Daria Matuszewska — ingénieure, mère, autrice. Ses projets : un livre, des carnets de plongée, Retour Produit Express.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: personnelle, directe, sobre — une ingénieure qui écrit.
+   IDEA: la page se comporte comme un tissu imprimé : grandes formes bleues organiques, comme sa chemise.
+   PICTURE: son portrait, cadré dans une forme bleue, au premier écran.
+   COLOUR and TYPE: blanc, bleu #090794 dominant, orange en tout petit accent ; Instrument Serif + Inter.
+   LAYOUT: hero portrait + nom, trois projets en bandes, à propos, contact bleu plein. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b0b26);--ink:light-dark(#15142e,#eeeefb);--muted:light-dark(#55547a,#b4b3d6);
+  --blue:#090794;--blue-ink:light-dark(#090794,#a9a8ff);--soft:light-dark(#eeeefb,#14134a);--accent:#ff7a1a;--line:light-dark(#dcdcef,#2a2970)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:22px 0}
+nav .name{font-family:"Instrument Serif",serif;font-size:24px;text-decoration:none;color:var(--blue-ink)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--muted);padding:10px 0;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{color:var(--blue-ink)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(20px,4vw,56px) 0 clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(46px,7.4vw,92px);color:var(--blue-ink)}
+.hero h1 em{font-style:italic;color:var(--ink)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:34em;margin:24px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;border:1.5px solid var(--blue-ink);color:var(--blue-ink)}
+.btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.portrait{position:relative;aspect-ratio:4/5;max-width:460px;justify-self:end;width:100%}
+.portrait .blob{position:absolute;inset:-6% -8% auto auto;width:116%;height:auto;z-index:0}
+.portrait img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:46% 54% 42% 58% / 38% 40% 60% 62%;display:block}
+.portrait .tick{position:absolute;z-index:2;left:-8%;bottom:10%;width:84px;height:auto}
+.band{padding:clamp(48px,7vw,96px) 0}
+.kicker{font-size:15px;color:var(--muted);margin:0 0 10px}
+h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:clamp(24px,3vw,40px)}
+.projects{display:grid;gap:18px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end;padding:clamp(22px,3vw,36px);border-radius:28px;background:var(--soft);text-decoration:none;transition:transform .25s}
+.proj:hover{transform:translateY(-3px)}
+.proj h3{font-size:clamp(28px,3.4vw,40px);color:var(--blue-ink)}
+.proj p{margin:8px 0 0;color:var(--muted);max-width:40em}
+.proj .go{font-weight:500;color:var(--blue-ink);white-space:nowrap}
+.proj.dark{background:var(--blue)}.proj.dark h3,.proj.dark .go{color:#fff}.proj.dark p{color:#d6d6ff}
+.lang{display:inline-block;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:999px;padding:1px 9px;margin-left:10px;vertical-align:middle;font-family:Inter,sans-serif}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.about p{margin:0 0 16px}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts span:first-child{color:var(--muted)}.facts span:last-child{text-align:right}
+footer{background:var(--blue);color:#fff;padding:clamp(48px,7vw,88px) 0 32px}
+footer h2{color:#fff}
+footer .mail{font-family:"Instrument Serif",serif;font-size:clamp(28px,5vw,56px);text-decoration:none;border-bottom:2px solid var(--accent);overflow-wrap:anywhere}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;font-size:15px;color:#d6d6ff}
+.draft{font-size:13px;color:var(--muted);margin-top:28px}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr}.portrait{justify-self:center;max-width:340px;order:-1}
+  .about{grid-template-columns:1fr}.proj{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover,.proj:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Navigation principale">
+    <a class="name" href="index.html">Daria Matuszewska</a>
+    <ul>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#a-propos">À propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Ingénieure, mère, <em>autrice.</em></h1>
+      <p class="lead">Dix ans de Product Owner dans l'aéronautique. J'ai écrit un livre sur le cancer du col que j'ai eu pendant ma grossesse. Ici, tout ce que je construis à côté.</p>
+      <div class="cta">
+        <a class="btn solid" href="#projets">Voir mes projets</a>
+        <a class="btn" href="#contact">Me contacter</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <svg class="blob" viewBox="0 0 400 420" aria-hidden="true"><path fill="#090794" d="M318 24c52 30 82 98 70 164-10 58-40 84-46 140-5 46-62 86-120 82-70-5-92-60-142-88C28 300 2 250 14 196 28 132 70 120 96 70 124 16 176-6 230 2c32 5 60 8 88 22z"/></svg>
+      <img src="img/daria.jpg" alt="Portrait de Daria Matuszewska, souriante, en chemise blanche à motifs bleus, devant un jardin tropical">
+      <svg class="tick" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 26c14-12 22 10 34-4s20-8 38-18" fill="none" stroke="#ff7a1a" stroke-width="4" stroke-linecap="round"/></svg>
+    </div>
+  </header>
+</div>
+
+<section class="band" id="projets" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Ce que je fais</p>
+    <h2>Mes projets</h2>
+    <div class="projects">
+      <a class="proj dark" href="livre/index.html">
+        <div>
+          <h3>« Cela n'arrive (quasiment) pas »</h3>
+          <p>Cancer du col pendant la grossesse. Je me croyais carrée. Un récit à la première personne, en recherche d'éditeur. Inscrivez-vous pour être prévenu·e de sa sortie.</p>
+        </div>
+        <span class="go">Liste d'attente →</span>
+      </a>
+      <a class="proj" href="carnet-de-plongee/index.html">
+        <div>
+          <h3>Carnets de plongée</h3>
+          <p>Des carnets de plongée illustrés, à remplir plongée après plongée.</p>
+        </div>
+        <span class="go">Découvrir →</span>
+      </a>
+      <a class="proj" href="retour-produit-express/index.html" hreflang="en">
+        <div>
+          <h3>Retour Produit Express <span class="lang">EN</span></h3>
+          <p>A product owner's eye on your offer: a clear, actionable written review for solo founders.</p>
+        </div>
+        <span class="go">See the offer →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="a-propos" style="background:var(--soft)">
+  <div class="wrap about">
+    <div>
+      <p class="kicker">À propos</p>
+      <h2>Qui je suis</h2>
+      <p>Je suis ingénieure et Product Owner dans l'aéronautique depuis dix ans. Ce que j'aime : concevoir des systèmes, diagnostiquer ce qui coince, et rendre les choses claires.</p>
+      <p>En 2025, je suis devenue mère, en traversant un cancer du col découvert pendant ma grossesse. J'en ai fait un livre. Le reste de mes projets vient du même endroit : transformer ce que je vis en quelque chose d'utile.</p>
+    </div>
+    <ul class="facts">
+      <li><span>Métier</span><span>Product Owner, aéronautique</span></li>
+      <li><span>Basée à</span><span>Aix-en-Provence</span></li>
+      <li><span>Langues</span><span>Français, polonais, anglais</span></li>
+      <li><span>Sur Instagram</span><span><a href="https://www.instagram.com/daria_matuszewska/">@daria_matuszewska</a></span></li>
+    </ul>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="kicker" style="color:#d6d6ff">Contact</p>
+    <h2>Écrivez-moi</h2>
+    <a class="mail" href="mailto:contact@dariamatuszewska.fr">contact@dariamatuszewska.fr</a>
+    <div class="row">
+      <a href="https://www.instagram.com/daria_matuszewska/">Instagram</a>
+      <span>© 2026 Daria Matuszewska</span>
+      <a href="mentions-legales/index.html">Mentions légales</a>
+    </div>
+    <p class="draft" style="color:#b9b9f0">Maquette v1 — textes à valider par Daria.</p>
+  </div>
+</footer>
+</body>
+</html>
